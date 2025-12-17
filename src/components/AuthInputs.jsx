@@ -1,0 +1,52 @@
+import { useState } from "react";
+import CustomInput from "./InputCustomComponent";
+import Button from "./Button";
+
+
+
+
+export default function AuthInputs() {
+  const [enteredEmail, setEnteredEmail] = useState("");
+  const [enteredPassword, setEnteredPassword] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  function handleInputChange(identifier, value) {
+    if (identifier === "email") {
+      setEnteredEmail(value);
+    } else {
+      setEnteredPassword(value);
+    }
+  }
+
+  function handleLogin() {
+    setSubmitted(true);
+  }
+
+  const emailNotValid = submitted && !enteredEmail.includes("@");
+  const passwordNotValid = submitted && enteredPassword.trim().length < 6;
+
+  return (
+    <div className="w-full max-w-sm mx-auto p-8 rounded shadow-md bg-gradient-to-b from-stone-700 to-stone-800" id="auth-inputs">
+      <div className="flex flex-col gap-2 mb-6">
+        <CustomInput
+          onChange={(event) =>
+            handleInputChange("password", event.target.value)
+          }
+          label={"email"}
+          invalid={emailNotValid}
+        />
+        <CustomInput
+          onChange={(event) =>
+            handleInputChange("password", event.target.value)
+          }
+          label={"password"}
+          invalid={passwordNotValid}
+        />
+      </div>
+      <div className="flex justify-end gap-4">
+        <button className="bg-balck border-none hover:text-amber-500" type="button">Create a new account</button>
+        <Button onClick={handleLogin}>Sign In</Button>
+      </div>
+    </div>
+  );
+}
